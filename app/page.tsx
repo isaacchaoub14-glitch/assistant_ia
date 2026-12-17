@@ -23,32 +23,37 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#111318] text-white flex">
-      <aside className="hidden md:flex w-64 bg-[#191b22] p-5 flex-col gap-6">
-        <h2 className="text-xl font-bold">✦ Assistant IA</h2>
+    <main className="min-h-screen flex bg-[#09090f] text-white">
+      <aside className="hidden md:flex w-72 flex-col p-5 bg-[#11111b] border-r border-white/10">
+        <h1 className="text-2xl font-bold mb-8">
+          ✦ Assistant IA
+        </h1>
+
         <button
           onClick={() => setMessages([])}
-          className="border border-gray-600 rounded-xl p-3 text-left hover:bg-gray-700"
+          className="rounded-xl p-3 text-left bg-gradient-to-r from-violet-600 to-blue-600"
         >
           + Nouvelle conversation
         </button>
-        <p className="text-gray-500 text-sm">Historique</p>
+
+        <p className="text-gray-500 text-sm mt-8">Historique</p>
       </aside>
 
       <section className="flex-1 flex flex-col min-h-screen">
-        <header className="p-5 border-b border-gray-800 font-semibold">
-          Assistant IA
+        <header className="p-5 border-b border-white/10">
+          <span className="font-semibold">Assistant IA</span>
+          <span className="text-green-400 text-xs ml-3">● En ligne</span>
         </header>
 
-        <div className="flex-1 w-full max-w-3xl mx-auto p-5 flex flex-col gap-5">
+        <div className="flex-1 max-w-3xl w-full mx-auto p-5 flex flex-col gap-5">
           {messages.length === 0 && (
             <div className="flex-1 flex flex-col items-center justify-center text-center">
-              <div className="text-5xl mb-5">✦</div>
-              <h1 className="text-3xl font-bold mb-3">
+              <div className="text-6xl mb-5 text-violet-400">✦</div>
+              <h2 className="text-4xl font-bold mb-4">
                 Bonjour !
-              </h1>
+              </h2>
               <p className="text-gray-400">
-                Comment puis-je vous aider aujourd'hui ?
+                Que souhaitez-vous découvrir aujourd'hui ?
               </p>
             </div>
           )}
@@ -56,10 +61,10 @@ export default function Home() {
           {messages.map((message, index) => (
             <div
               key={index}
-              className={`max-w-[85%] rounded-2xl p-4 ${
+              className={`max-w-[85%] p-4 rounded-2xl ${
                 message.role === "user"
-                  ? "bg-blue-600 self-end"
-                  : "bg-[#242733] self-start"
+                  ? "self-end bg-gradient-to-r from-violet-600 to-blue-600"
+                  : "self-start bg-[#20202e] border border-white/10"
               }`}
             >
               {message.content}
@@ -68,29 +73,23 @@ export default function Home() {
         </div>
 
         <form
-          onSubmit={(event) => {
-            event.preventDefault();
+          onSubmit={(e) => {
+            e.preventDefault();
             sendMessage();
           }}
-          className="w-full max-w-3xl mx-auto p-5"
+          className="max-w-3xl w-full mx-auto p-5"
         >
-          <div className="flex gap-3 bg-[#242733] rounded-2xl p-3 border border-gray-700">
+          <div className="flex gap-3 bg-[#181824] border border-white/10 rounded-2xl p-3">
             <input
               value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              placeholder="Posez votre question à Assistant IA..."
-              className="flex-1 bg-transparent outline-none text-white min-w-0"
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Posez votre question..."
+              className="flex-1 min-w-0 bg-transparent outline-none"
             />
-            <button
-              type="submit"
-              className="bg-blue-600 hover:bg-blue-500 rounded-xl px-5 py-2 font-semibold"
-            >
+            <button className="bg-violet-600 rounded-xl px-5 py-3">
               Envoyer
             </button>
           </div>
-          <p className="text-center text-gray-500 text-xs mt-3">
-          
-          </p>
         </form>
       </section>
     </main>
