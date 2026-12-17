@@ -89,7 +89,7 @@ export default function Home() {
             </button>
           </div>
           <p className="text-center text-gray-500 text-xs mt-3">
-            Les réponses peuvent être préparées par un opérateur humain.
+          
           </p>
         </form>
       </section>
