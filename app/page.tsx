@@ -1,65 +1,98 @@
-import Image from "next/image";
+
+"use client";
+
+import { useState } from "react";
+
+type Message = {
+  role: "user" | "assistant";
+  content: string;
+};
 
 export default function Home() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [question, setQuestion] = useState("");
+
+  function sendMessage() {
+    if (!question.trim()) return;
+
+    setMessages((old) => [
+      ...old,
+      { role: "user", content: question.trim() },
+    ]);
+    setQuestion("");
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-[#111318] text-white flex">
+      <aside className="hidden md:flex w-64 bg-[#191b22] p-5 flex-col gap-6">
+        <h2 className="text-xl font-bold">✦ Assistant IA</h2>
+        <button
+          onClick={() => setMessages([])}
+          className="border border-gray-600 rounded-xl p-3 text-left hover:bg-gray-700"
+        >
+          + Nouvelle conversation
+        </button>
+        <p className="text-gray-500 text-sm">Historique</p>
+      </aside>
+
+      <section className="flex-1 flex flex-col min-h-screen">
+        <header className="p-5 border-b border-gray-800 font-semibold">
+          Assistant IA
+        </header>
+
+        <div className="flex-1 w-full max-w-3xl mx-auto p-5 flex flex-col gap-5">
+          {messages.length === 0 && (
+            <div className="flex-1 flex flex-col items-center justify-center text-center">
+              <div className="text-5xl mb-5">✦</div>
+              <h1 className="text-3xl font-bold mb-3">
+                Bonjour !
+              </h1>
+              <p className="text-gray-400">
+                Comment puis-je vous aider aujourd'hui ?
+              </p>
+            </div>
+          )}
+
+          {messages.map((message, index) => (
+            <div
+              key={index}
+              className={`max-w-[85%] rounded-2xl p-4 ${
+                message.role === "user"
+                  ? "bg-blue-600 self-end"
+                  : "bg-[#242733] self-start"
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {message.content}
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            sendMessage();
+          }}
+          className="w-full max-w-3xl mx-auto p-5"
+        >
+          <div className="flex gap-3 bg-[#242733] rounded-2xl p-3 border border-gray-700">
+            <input
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              placeholder="Posez votre question à Assistant IA..."
+              className="flex-1 bg-transparent outline-none text-white min-w-0"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <button
+              type="submit"
+              className="bg-blue-600 hover:bg-blue-500 rounded-xl px-5 py-2 font-semibold"
+            >
+              Envoyer
+            </button>
+          </div>
+          <p className="text-center text-gray-500 text-xs mt-3">
+            Les réponses peuvent être préparées par un opérateur humain.
+          </p>
+        </form>
+      </section>
+    </main>
   );
 }
